@@ -1,10 +1,17 @@
-## **Pages**
-
 Publishing and editing _GitHub_ pages.
 
 https://developer.github.com/v3/repos/pages
 
-### **Enable**
+<a name="table-of-contents"></a>
+
+- [Enable](#enable)
+  * [`Page`](#type-page)
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/0.svg]]
+</a></p>
+
+## Enable
 
 __<a name="type-enablepages">`EnablePages`</a>__: Options to enable pages.
 
@@ -92,7 +99,3 @@ The source.
  </tr>
 </table>
 </details>
-
-<p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/0.svg]]
-</a></p>

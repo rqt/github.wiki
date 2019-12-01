@@ -1,12 +1,18 @@
-## **Repositories**
-
 These methods allow to work with repositories.
 
+<a name="table-of-contents"></a>
+
+- [`async create(options: CreateRepository): Repository`](#async-createoptions-createrepository-repository)
+  * [<code>Owner</code>](#type-owner)
+- [`async delete(owner: string, name: string)`](#async-deleteowner-stringname-string-void)
+- [`async edit(options: Edit)`](#async-editoptions-edit-void)
+- [`async generate(string: templateOwner, string: templateName, options: Generate): Repository`](#async-generatestring-templateownerstring-templatenameoptions-generate-repository)
+
 <p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/0.svg|width=15]]
+  [[/.documentary/section-breaks/0.svg]]
 </a></p>
 
-### <code>async <ins>create</ins>(</code><sub><br/>&nbsp;&nbsp;`options: CreateRepository,`<br/></sub><code>): <i>Repository</i></code>
+## <code>async <ins>create</ins>(</code><sub><br/>&nbsp;&nbsp;`options: CreateRepository,`<br/></sub><code>): <i>Repository</i></code>
 
 Create a new repository.
 
@@ -22,12 +28,8 @@ __<a name="type-createrepository">`CreateRepository`</a>__: Options to create a 
 | gitignore_template | <em>string</em>  | Desired language or platform .gitignore template to apply. Use the name of the template without the extension. For example, "Haskell".                                                                                                                                                           | -       |
 | auto_init          | <em>boolean</em> | Pass `true` to create an initial commit with empty README.                                                                                                                                                                                                                                       | `false` |
 
----
-
 <details>
-<summary>Show Return Type</summary>
-
-__<a name="type-repository">`Repository`</a>__
+ <summary><strong><a name="type-repository"><code>Repository</code></a></strong></summary>
 
 |          Name           |                           Type                            |                                       Description                                       |
 | ----------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -105,20 +107,46 @@ __<a name="type-repository">`Repository`</a>__
 | __topics*__             | <em>string[]</em>                                         | ["octocat", "atom", "electron", "API"]                                                  |
 | __permissions*__        | <em>{ admin: boolean, push: boolean, pull: boolean }</em> |                                                                                         |
 | __language*__           | <em>string</em>                                           |                                                                                         |
-| __owner*__              | <em>Owner</em>                                            |                                                                                         |
+| __owner*__              | <em>[Owner](#type-owner)</em>                             |                                                                                         |
+</details>
+<details>
+ <summary><strong><a name="type-owner"><code>Owner</code></a></strong></summary>
+
+|           Name           |       Type       |                         Description                         |
+| ------------------------ | ---------------- | ----------------------------------------------------------- |
+| __login*__               | <em>string</em>  | octocat                                                     |
+| __id*__                  | <em>number</em>  | 1                                                           |
+| __node_id*__             | <em>string</em>  | MDQ6VXNlcjE=                                                |
+| __avatar_url*__          | <em>string</em>  | https://github.com/images/error/octocat_happy.gif           |
+| __gravatar_id*__         | <em>string</em>  |                                                             |
+| __url*__                 | <em>string</em>  | https://api.github.com/users/octocat                        |
+| __html_url*__            | <em>string</em>  | https://github.com/octocat                                  |
+| __followers_url*__       | <em>string</em>  | https://api.github.com/users/octocat/followers              |
+| __following_url*__       | <em>string</em>  | https://api.github.com/users/octocat/following{/other_user} |
+| __gists_url*__           | <em>string</em>  | https://api.github.com/users/octocat/gists{/gist_id}        |
+| __starred_url*__         | <em>string</em>  | https://api.github.com/users/octocat/starred{/owner}{/repo} |
+| __subscriptions_url*__   | <em>string</em>  | https://api.github.com/users/octocat/subscriptions          |
+| __organizations_url*__   | <em>string</em>  | https://api.github.com/users/octocat/orgs                   |
+| __repos_url*__           | <em>string</em>  | https://api.github.com/users/octocat/repos                  |
+| __events_url*__          | <em>string</em>  | https://api.github.com/users/octocat/events{/privacy}       |
+| __received_events_url*__ | <em>string</em>  | https://api.github.com/users/octocat/received_events        |
+| __type*__                | <em>string</em>  | User                                                        |
+| __site_admin*__          | <em>boolean</em> | false                                                       |
 </details>
 
 <p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/1.svg|width=15]]
+  [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
-### <code>async <ins>delete</ins>(</code><sub><br/>&nbsp;&nbsp;`owner: string,`<br/>&nbsp;&nbsp;`name: string,`<br/></sub><code>): <i>void</i></code>
+## <code>async <ins>delete</ins>(</code><sub><br/>&nbsp;&nbsp;`owner: string,`<br/>&nbsp;&nbsp;`name: string,`<br/></sub><code>): <i>void</i></code>
 
 Delete a repository.
 
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/2.svg]]
+</a></p>
 
-
-### <code>async <ins>edit</ins>(</code><sub><br/>&nbsp;&nbsp;`options: Edit,`<br/></sub><code>): <i>void</i></code>
+## <code>async <ins>edit</ins>(</code><sub><br/>&nbsp;&nbsp;`options: Edit,`<br/></sub><code>): <i>void</i></code>
 
 Makes changes to the repository.
 
@@ -141,10 +169,10 @@ __<a name="type-repoedit">`RepoEdit`</a>__: Options to edit a repository.
 | archived           | <em>boolean</em> | `true` to archive this repository. Note: You cannot unarchive repositories through the API.                                              | `false` |
 
 <p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/2.svg]]
+  [[/.documentary/section-breaks/3.svg]]
 </a></p>
 
-### <code>async <ins>generate</ins>(</code><sub><br/>&nbsp;&nbsp;`string: templateOwner,`<br/>&nbsp;&nbsp;`string: templateName,`<br/>&nbsp;&nbsp;`options: Generate,`<br/></sub><code>): <i>Repository</i></code>
+## <code>async <ins>generate</ins>(</code><sub><br/>&nbsp;&nbsp;`string: templateOwner,`<br/>&nbsp;&nbsp;`string: templateName,`<br/>&nbsp;&nbsp;`options: Generate,`<br/></sub><code>): <i>Repository</i></code>
 
 Generates a new repository from the template.
 
@@ -156,7 +184,3 @@ __<a name="type-generate">`Generate`</a>__: Options to generate a repository fro
 | __name*__   | <em>string</em>  | The name of the repository.                                                             |
 | description | <em>string</em>  | A short description of the repository.                                                  |
 | private     | <em>boolean</em> | Whether it is a private repository.                                                     |
-
-<p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/3.svg]]
-</a></p>
